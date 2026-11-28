@@ -1,5 +1,10 @@
 # RTD App Changelog
 
+## 2026-11-28 (event photos from an App Photos folder)
+- **n8n RTD Event Images:** if an event's Drive photo folder has an **App Photos** subfolder, the app's photos now come from there; otherwise from the folder itself, as before. The Photo Folder ID stays the event's main folder, so posters are unaffected.
+- **Home Education Support Club** (both rows) now has its 3 photos, from its App Photos folder. No other event's photos changed.
+- No app code changed.
+
 ## 2026-11-16 (the Logic Engine syncs every minute)
 - **Changes made in the spreadsheet reach the app within a minute** (it was 5). Changes made in the organiser still come back in about 20 seconds.
 - **A sync writes only what changed.** It used to rewrite every event on every run, about 40 rows; with nothing changed it now writes about 4. That's what makes every minute affordable: about 6,000 rows written a day of the free plan's 100,000, where rewriting everything every minute would have used about 60,000 and more with each new event.

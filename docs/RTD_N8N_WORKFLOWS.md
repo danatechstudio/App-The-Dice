@@ -463,10 +463,11 @@ This workflow copies event photos from Drive into the app. Each Event Index row'
 - **Steps:**
   1. Read `RTD_APP_BASE_URL` from `rtd_config`.
   2. `GET /internal/images/plan`. The app lists the events that want photos: active, Public or App Bookable, and with a folder.
-  3. **One Drive search** across all those folders (images only, not in the bin). This uses the existing `ATECHGoogleDrive` credential.
-  4. **Choose Photos:** the newest 8 per event. Files with **`noapp`** or **`private`** in their name are skipped.
-  5. `POST /internal/images/sync` with each event's chosen files. The app drops photos no longer chosen, and answers with the ones it hasn't got yet.
-  6. **Fetch and upload the missing photos:**
+  3. **App Photos subfolders** (since 28 Nov 2026): a search for a subfolder named **App Photos** in any of those folders.
+  4. **One Drive search** across all those folders and their App Photos subfolders (images only, not in the bin). This uses the existing `ATECHGoogleDrive` credential.
+  5. **Choose Photos:** the newest 8 per event. An event whose folder has an App Photos subfolder gets photos from the subfolder only; otherwise from the folder itself. Files with **`noapp`** or **`private`** in their name are skipped.
+  6. `POST /internal/images/sync` with each event's chosen files. The app drops photos no longer chosen, and answers with the ones it hasn't got yet.
+  7. **Fetch and upload the missing photos:**
      - It fetches each missing photo through Drive's own thumbnail link, so Google resizes it to 1400px: WebP for photos (`=s1400-rw`, about 100–210 KB against 2–5 MB originals), JPEG for PNG posters (`=s1400-rj`), because WebP from a PNG is lossless and several MB.
      - It uploads each one with `PUT /internal/images/:eventId/:fileId`.
 - **Repeat runs:** a run with no folder changes uploads nothing.
@@ -481,7 +482,8 @@ This workflow copies event photos from Drive into the app. Each Event Index row'
 - **Execution data:** successful runs aren't stored, which avoids keeping photo bytes in n8n.
 
 **For the café team:**
-- **New photos:** drop them in the event's photo folder. The 8 newest appear within 6 hours.
+- **New photos:** drop them in the event's photo folder, or in an **App Photos** folder inside it to choose exactly which photos the app uses. The 8 newest appear within 6 hours.
+- **Don't point the Photo Folder ID at App Photos:** it must stay the event's main folder, where the poster automation finds `Posters` and `<Event>.Stable`. Home Education Support Club uses an App Photos folder this way (28 Nov 2026).
 - **Keep a photo out of the app:** rename it to include `noapp`, or move it out of the folder.
 - **Hidden events never show photos:** Food, Drinks and Cafe Vibes are Hidden, so their folders aren't read.
 
