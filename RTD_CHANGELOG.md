@@ -1,5 +1,10 @@
 # RTD App Changelog
 
+## 2026-11-29 (a daily food post on Facebook)
+- **New n8n workflow, RTD Daily Food Post:** a food or drink post on the café's Facebook page every day at 08:30. It uses 2–4 photos from the Food1, Food2, Food3 and Drinks folders in turn, with a caption Gemini writes from what's in the photos. Each post is logged in the RTD Food Posts data table. Live from 29 Nov.
+- **The old food posts are switched off:** those four rows are `Inactive` in the Logic Engine, so RTD Master V1 no longer posts food on Facebook (every other day) or Instagram (09:15).
+- No app code changed. Details: [RTD_N8N_WORKFLOWS.md](docs/RTD_N8N_WORKFLOWS.md#rtd-daily-food-post-owkkgea8pbxqdkcn).
+
 ## 2026-11-28 (event photos from an App Photos folder)
 - **n8n RTD Event Images:** if an event's Drive photo folder has an **App Photos** subfolder, the app's photos now come from there; otherwise from the folder itself, as before. The Photo Folder ID stays the event's main folder, so posters are unaffected.
 - **Home Education Support Club** (both rows) now has its 3 photos, from its App Photos folder. No other event's photos changed.

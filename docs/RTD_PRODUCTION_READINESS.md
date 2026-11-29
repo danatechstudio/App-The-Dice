@@ -93,6 +93,7 @@ Status words below: **Live** (built and running), **Partial** (some of it works)
 | RTD Outbox | n8n | Every 5 min: booking emails the app has queued |
 | RTD Host Follow-up | n8n | Daily 10:00: email to the host after a one-off |
 | RTD Event Reminders To Facebook | n8n | Every minute: posts admins' event reminders on the café's Facebook page through Buffer |
+| RTD Daily Food Post | n8n | Daily 08:30: a food or drink post on the café's Facebook page through Buffer, from the food folders' photos (since 29 Nov 2026) |
 | Event reminders | The app's Cron Trigger | Every minute: sends queued reminders, 20 devices a run; the automatic one at 8pm |
 | RTD Master V1 and Event Guard | n8n (existing) | Social posts, calendar, date roll-forward, posters, expiry. Edited 5 Oct; rollback versions in [RTD_N8N_WORKFLOWS.md](RTD_N8N_WORKFLOWS.md) |
 | Config | n8n data table `rtd_config` | App URL and café email |

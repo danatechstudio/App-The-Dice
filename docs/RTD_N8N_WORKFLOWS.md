@@ -4,6 +4,12 @@ n8n runs on the Pi at `n8n.arkham-survey.com`. The full inventory and verdicts a
 
 ## Changes made
 
+### 2026-11-29: RTD Daily Food Post (new, published); the old food posts switched off
+
+- **New:** [RTD Daily Food Post](#rtd-daily-food-post-owkkgea8pbxqdkcn) posts to the café's Facebook page every day at 08:30. It uses 2–4 photos from the food folders, with a caption Gemini writes from those photos. Dry runs on 29 Nov, then live from the 08:30 run that day (Buffer post `6b0be29a247644ad4c3ef918`).
+- **The old food posts are off:** Food1, Food2, Food3 and Drinks are `Inactive` in Event Index (set 06:51 UTC on 29 Nov), so RTD Master V1 no longer posts them: neither the Facebook food post (every other day, 08:30) nor the Instagram food post (09:15). Master V1 itself wasn't edited or published: its draft still holds unpublished Stage 2 changes.
+- **To undo:** set `FOOD_POST_MODE` in `rtd_config` to `dry_run` (stops the new post), and the four rows back to `Active` (brings back the old ones).
+
 ### 2026-10-21: Stage 2 final fixes (drafts only, not published)
 
 The final whole-branch review's fixes, in drafts only. The owner publishes them at G5 (and the Builder at G4), with the switch Off.
@@ -643,6 +649,23 @@ Posts each admin's event reminder on the café's Facebook page ([RTD_ALERTS.md](
 - **Credentials:** `rtd-app` and `RTD Buffer`.
 - **Errors:** the app calls retry 3 times; failures go to `Studio: Error Handler`.
 - **Live since 2026-10-08 13:10** (published).
+
+## RTD Daily Food Post (`owKKgEa8PBXQdKCN`)
+
+A food and drink post on the café's Facebook page every day, from real photos. It replaced RTD Master V1's food posts on 29 Nov 2026.
+
+- **Triggers:** every day at 08:30 (Europe/London), plus **Run By Hand**.
+- **Live or dry run:** `FOOD_POST_MODE` in `rtd_config`. Only `live` posts; anything else (or no row) is a dry run, which does everything but post and logs the caption as `dry_run`.
+- **Steps:**
+  1. **Choose Folder:** the Food1, Food2, Food3 and Drinks rows of Event Index with a Photo Folder ID. It picks the one posted least recently (by RTD Food Posts) and avoids any photo used in the last 21 days. Status isn't checked: those rows are `Inactive` to keep Master V1 off them.
+  2. **List Folder Photos** (Drive API), then **Pick Photos:** 2–4 at random, skipping any file whose name has `noapp` or `private`. A photo goes to Buffer as its Drive image address at 2048 px.
+  3. **Write Caption:** Gemini (`models/gemini-3.6-flash`) looks at the photos and writes in Michelle's voice, about only what it can see. **Check Caption** fails the run on a cut-off answer, a link or a £ price, or a caption under 40 or over 700 characters; it strips markdown and keeps at most one hashtag.
+  4. **Post To Facebook (Buffer):** `createPost` to the Facebook channel (`6a4034035ab6d2f1067c890a`), shared now, as a Facebook post with the photos.
+  5. **Log Post:** one row in the **RTD Food Posts** data table (`6256sAprDuvhhyGH`): when, mode, source row, photo file IDs and names, caption, status (`posted`, `failed` or `dry_run`), Buffer post ID, error and execution ID. A post Buffer refused is logged first, then fails the run.
+- **To stop a photo being used:** add `noapp` to its file name, or move it out of the folder.
+- **Credentials:** `ATECHGoogleSheets`, `ATECHGoogleDrive`, `Google Gemini(PaLM) Api account` and `RTD Buffer`.
+- **Errors:** failures go to `Studio: Error Handler`. Every run is saved.
+- **Live since 2026-11-29 08:30** (published).
 
 ## Event social prompts (contract for Stage 2)
 
